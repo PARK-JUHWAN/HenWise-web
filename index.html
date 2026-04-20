@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="Nckr8u7FdG3YoSaB23-Y5gRsXuLk-5Z3EjmR8eEfrkk" />
+<title>HenWise — Chicken Coop Weather Guide</title>
+<meta name="description" content="Daily heat-stress and frostbite welfare score for backyard chicken flocks. Calibrated by breed, comb type, coop ventilation, and stocking density. Free iOS app for backyard chicken keepers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HenWise — Chicken Coop Weather Guide">
+<meta property="og:description" content="Turn today's weather into a clear GO/CAUTION/CRITICAL action checklist for your flock. Breed-specific heat stress and frostbite guidance for backyard chicken keepers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A1628;
+  --surface: #111f38;
+  --border: #1e3154;
+  --text: #e8eaed;
+  --text-dim: #8b919a;
+  --accent: #34C759;
+  --accent-glow: rgba(52, 199, 89, 0.15);
+  --safe: #34C759;
+  --mild: #FFCC00;
+  --warning: #FF9500;
+  --critical: #FF3B30;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  background: rgba(10, 22, 40, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.logo-text {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
+}
+
+nav a.nav-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a.nav-link:hover { color: var(--text); }
+
+.hero {
+  padding: 160px 0 100px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.badge-pill {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+h1 span { color: var(--accent); }
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0A1628;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-dim);
+  background: var(--surface);
+}
+
+.demo-section { padding: 80px 0; }
+
+.section-label {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 32px;
+  margin-bottom: 48px;
+}
+
+.score-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 4px solid var(--warning);
+  background: rgba(255, 149, 0, 0.1);
+}
+
+.score-number {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--warning);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 11px;
+  color: var(--warning);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.score-tier {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--warning);
+  margin-bottom: 8px;
+}
+
+.score-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.checklist {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-dim);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.check-icon {
+  color: var(--accent);
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.disclaimer-small {
+  margin-top: 20px;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.features-section { padding: 80px 0; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.tiers-section { padding: 80px 0; }
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tier-card {
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 1px solid;
+}
+
+.tier-card.safe { border-color: var(--safe); background: rgba(52,199,89,0.07); }
+.tier-card.mild { border-color: var(--mild); background: rgba(255,204,0,0.07); }
+.tier-card.warning { border-color: var(--warning); background: rgba(255,149,0,0.07); }
+.tier-card.critical { border-color: var(--critical); background: rgba(255,59,48,0.07); }
+
+.tier-range { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.tier-card.safe .tier-range { color: var(--safe); }
+.tier-card.mild .tier-range { color: var(--mild); }
+.tier-card.warning .tier-range { color: var(--warning); }
+.tier-card.critical .tier-range { color: var(--critical); }
+
+.tier-name { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.tier-card.safe .tier-name { color: var(--safe); }
+.tier-card.mild .tier-name { color: var(--mild); }
+.tier-card.warning .tier-name { color: var(--warning); }
+.tier-card.critical .tier-name { color: var(--critical); }
+
+.tier-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+.breeds-section { padding: 80px 0; }
+
+.breeds-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.breed-tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.how-section { padding: 80px 0; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.step { text-align: center; padding: 24px; }
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0A1628;
+  margin: 0 auto 16px;
+}
+
+.step h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--text-dim); }
+
+.cta-section { padding: 100px 0; text-align: center; }
+.cta-section h2 { margin-bottom: 16px; }
+.cta-section p { color: var(--text-dim); margin-bottom: 32px; font-size: 16px; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.footer-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover { color: var(--text); }
+footer p { font-size: 13px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="#">
+      <div class="logo-icon">🐔</div>
+      <span class="logo-text">HenWise</span>
+    </a>
+    <a class="nav-link" href="privacy.html">Privacy</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge-pill">Backyard Chicken Weather App</div>
+    <h1>Your flock's daily<br><span>weather welfare score</span></h1>
+    <p class="hero-sub">Turn today's weather into a clear GO/CAUTION/CRITICAL action checklist — calibrated by breed, comb type, coop ventilation, and stocking density.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">Live Example</p>
+    <h2>92°F + 6 Brahmas = <span style="color:var(--warning);">WARNING</span></h2>
+    <div class="score-card">
+      <div class="score-circle">
+        <span class="score-number">65</span>
+        <span class="score-label">score</span>
+      </div>
+      <div class="score-tier">HEAT WARNING</div>
+      <div class="score-sub">92°F · 70% humidity · 3 mph wind</div>
+      <div class="checklist">
+        <div class="checklist-item"><span class="check-icon">●</span><span>Add frozen 2L bottles to waterers (1 per 4 birds)</span></div>
+        <div class="checklist-item"><span class="check-icon">●</span><span>Place fan in run to increase airflow</span></div>
+        <div class="checklist-item"><span class="check-icon">●</span><span>Monitor every 2 hours during peak heat</span></div>
+      </div>
+      <p class="disclaimer-small">HenWise is an informational tool only. Always observe your flock directly and consult a poultry veterinarian for any health concerns.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tiers-section">
+  <div class="container">
+    <p class="section-label">Welfare Tiers</p>
+    <h2>Four clear levels. One daily score.</h2>
+    <div class="tiers-grid">
+      <div class="tier-card safe">
+        <div class="tier-range">0–30</div>
+        <div class="tier-name">SAFE</div>
+        <div class="tier-desc">Routine care. Monitor water and shade as normal.</div>
+      </div>
+      <div class="tier-card mild">
+        <div class="tier-range">31–55</div>
+        <div class="tier-name">MILD</div>
+        <div class="tier-desc">Extra attention advised. Refresh water, check ventilation.</div>
+      </div>
+      <div class="tier-card warning">
+        <div class="tier-range">56–80</div>
+        <div class="tier-name">WARNING</div>
+        <div class="tier-desc">Active intervention needed. Frozen waterers, fans, monitoring.</div>
+      </div>
+      <div class="tier-card critical">
+        <div class="tier-range">81–100</div>
+        <div class="tier-name">CRITICAL</div>
+        <div class="tier-desc">Move vulnerable breeds. No inspection during peak heat.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="container">
+    <p class="section-label">Features</p>
+    <h2>Built for real backyard flocks</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(52,199,89,0.12);">🌡️</div>
+        <h3>Breed-Specific Scoring</h3>
+        <p>15 US backyard breeds calibrated individually. Same 88°F is "safe" for Leghorns and "warning" for Brahmas. (Pro)</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,204,0,0.12);">❄️</div>
+        <h3>Frostbite Risk</h3>
+        <p>Comb type, humidity, and wind chill combined. Single-comb birds flagged before temperature alone would alert you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,149,0,0.12);">📅</div>
+        <h3>7-Day Forecast</h3>
+        <p>Plan ahead for incoming heat waves or cold snaps. Prep frozen bottles and bedding before the event hits. (Pro)</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,59,48,0.12);">🔔</div>
+        <h3>Push Alerts</h3>
+        <p>Heat-wave, frostbite-risk, and storm alerts pushed to your phone before conditions become dangerous. (Pro)</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(168,130,255,0.12);">🕐</div>
+        <h3>Best Inspection Window</h3>
+        <p>Scans the next 24 hours to find the lowest-risk daylight hour for coop inspection and flock handling. (Pro)</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(52,199,89,0.12);">🔒</div>
+        <h3>Fully Offline</h3>
+        <p>No account, no cloud storage. All flock profiles and history stored locally on your device only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="breeds-section">
+  <div class="container">
+    <p class="section-label">Supported Breeds</p>
+    <h2>15 US backyard breeds included</h2>
+    <div class="breeds-grid">
+      <span class="breed-tag">🐓 Brahma</span>
+      <span class="breed-tag">🐓 Orpington</span>
+      <span class="breed-tag">🐓 Leghorn</span>
+      <span class="breed-tag">🐓 Rhode Island Red</span>
+      <span class="breed-tag">🐓 Plymouth Rock</span>
+      <span class="breed-tag">🐓 Cochin</span>
+      <span class="breed-tag">🐓 Wyandotte</span>
+      <span class="breed-tag">🐓 Sussex</span>
+      <span class="breed-tag">🐓 Australorp</span>
+      <span class="breed-tag">🐓 Ameraucana</span>
+      <span class="breed-tag">🐓 Easter Egger</span>
+      <span class="breed-tag">🐓 Silkie</span>
+      <span class="breed-tag">🐓 Marans</span>
+      <span class="breed-tag">🐓 Polish</span>
+      <span class="breed-tag">🐓 Mixed Flock</span>
+    </div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">How It Works</p>
+    <h2>Three inputs. One clear answer.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Set up your flock</h3>
+        <p>Enter breeds, comb type, age, and coop size once. HenWise remembers everything.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Open the app each morning</h3>
+        <p>Your location's live weather is pulled automatically. Score is calculated instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Follow the checklist</h3>
+        <p>SAFE, MILD, WARNING, or CRITICAL — with specific actions for today's conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Stop guessing.<br><span style="color:var(--accent);">Know your flock's risk today.</span></h2>
+    <p>Free to use. Pro features $4.99/month.</p>
+    <a href="#" class="btn btn-primary" style="font-size:17px;padding:16px 36px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:naruto0414@gmail.com">Support</a>
+    </div>
+    <p>© 2026 osk. All rights reserved.</p>
+    <p style="margin-top:8px;font-size:12px;">HenWise is an informational tool providing general welfare guidance based on weather data. It is not a substitute for professional veterinary care. Always observe your flock directly and consult a poultry veterinarian for any health concerns.</p>
+  </div>
+</footer>
+
+</body>
+</html>
